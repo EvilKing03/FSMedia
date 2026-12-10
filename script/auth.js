@@ -1,10 +1,26 @@
 // Rediriger si déjà connecté
 const _redirectAfterLogin = new URLSearchParams(location.search).get('redirect') || 'index.html';
 
+// Arrivée depuis le lien "réinitialiser le mot de passe" reçu par email
+const _isRecovery = location.hash.includes('type=recovery') || new URLSearchParams(location.search).has('reset');
+
 (async () => {
   const { data: { session } } = await _sb.auth.getSession();
+  if (_isRecovery) {
+    if (session) {
+      showPanel('reset');
+    } else {
+      showPanel('forgot');
+      showGlobalError('forgot-global-error', 'Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau ci-dessous.');
+    }
+    return;
+  }
   if (session) window.location.href = _redirectAfterLogin;
 })();
+
+_sb.auth.onAuthStateChange(event => {
+  if (event === 'PASSWORD_RECOVERY') showPanel('reset');
+});
 
 // ===== TABS =====
 const tabs      = document.querySelectorAll('.auth-tab');
@@ -18,6 +34,18 @@ function switchTab(tab) {
   indicator.classList.toggle('right', tab === 'register');
   loginForm.style.display = tab === 'login'    ? 'flex' : 'none';
   regForm.style.display   = tab === 'register' ? 'flex' : 'none';
+  document.getElementById('forgot-form').style.display = 'none';
+  document.getElementById('reset-form').style.display  = 'none';
+  clearErrors();
+}
+
+// Affiche le formulaire "mot de passe oublié" ou "nouveau mot de passe"
+function showPanel(name) {
+  loginForm.style.display = 'none';
+  regForm.style.display   = 'none';
+  successEl.style.display = 'none';
+  document.getElementById('forgot-form').style.display = name === 'forgot' ? 'flex' : 'none';
+  document.getElementById('reset-form').style.display  = name === 'reset'  ? 'flex' : 'none';
   clearErrors();
 }
 
@@ -254,4 +282,95 @@ function showSuccess(title, desc) {
 
 document.querySelectorAll('.auth-input-wrap input').forEach(inp => {
   inp.addEventListener('focus', () => inp.classList.remove('invalid', 'valid'));
+});
+
+// ===== MOT DE PASSE OUBLIÉ =====
+document.querySelector('.auth-forgot').addEventListener('click', e => {
+  e.preventDefault();
+  showPanel('forgot');
+  const loginEmail = document.getElementById('login-email').value.trim();
+  if (loginEmail) document.getElementById('forgot-email').value = loginEmail;
+});
+
+document.getElementById('forgot-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  clearErrors();
+
+  const email = document.getElementById('forgot-email');
+  if (!isValidEmail(email.value.trim())) {
+    setError('forgot-email-error', 'Adresse email invalide.');
+    setInputState(email, false);
+    return;
+  }
+
+  const btn = document.getElementById('forgot-btn');
+  btn.textContent = 'Envoi…';
+  btn.disabled    = true;
+
+  const { error } = await _sb.auth.resetPasswordForEmail(email.value.trim(), {
+    redirectTo: new URL('auth.html?reset=1', location.href).href
+  });
+
+  btn.textContent = 'Envoyer le lien';
+  btn.disabled    = false;
+
+  if (error) {
+    showGlobalError('forgot-global-error', 'Impossible d\'envoyer l\'email. Réessayez dans quelques minutes.');
+    return;
+  }
+
+  document.getElementById('forgot-form').style.display = 'none';
+  showSuccess('Email envoyé', 'Si un compte existe avec cette adresse, vous allez recevoir un lien pour choisir un nouveau mot de passe. Pensez à vérifier vos spams.');
+});
+
+// ===== NOUVEAU MOT DE PASSE =====
+document.getElementById('reset-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  clearErrors();
+
+  const pass    = document.getElementById('reset-password');
+  const confirm = document.getElementById('reset-confirm');
+
+  if (pass.value.length < 8) {
+    setError('reset-password-error', 'Minimum 8 caractères.');
+    setInputState(pass, false);
+    return;
+  }
+  if (pass.value !== confirm.value) {
+    setError('reset-confirm-error', 'Les mots de passe ne correspondent pas.');
+    setInputState(confirm, false);
+    return;
+  }
+
+  const btn = document.getElementById('reset-btn');
+  btn.textContent = 'Enregistrement…';
+  btn.disabled    = true;
+
+  const { data, error } = await _sb.auth.updateUser({ password: pass.value });
+
+  btn.textContent = 'Enregistrer le mot de passe';
+  btn.disabled    = false;
+
+  if (error) {
+    const msg = error.message.includes('different from the old')
+      ? 'Le nouveau mot de passe doit être différent de l\'ancien.'
+      : 'Le lien a expiré ou n\'est plus valide. Redemandez un lien via « Mot de passe oublié ».';
+    showGlobalError('reset-global-error', msg);
+    return;
+  }
+
+  // Connecté avec le nouveau mot de passe : mettre le profil en cache
+  const { data: profile } = await _sb.from('profiles').select('*').eq('id', data.user.id).single();
+  localStorage.setItem('fsmedia_user', JSON.stringify({
+    id:     data.user.id,
+    email:  data.user.email,
+    prenom: profile?.prenom || data.user.email.split('@')[0],
+    nom:    profile?.nom    || '',
+    pseudo: profile?.pseudo || '',
+    photo:  profile?.photo_url || null
+  }));
+
+  history.replaceState(null, '', 'auth.html');
+  document.getElementById('reset-form').style.display = 'none';
+  showSuccess('Mot de passe modifié', 'Votre nouveau mot de passe est enregistré et vous êtes connecté.');
 });
