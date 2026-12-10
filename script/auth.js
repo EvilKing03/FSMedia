@@ -315,7 +315,10 @@ document.getElementById('forgot-form').addEventListener('submit', async e => {
   btn.disabled    = false;
 
   if (error) {
-    showGlobalError('forgot-global-error', 'Impossible d\'envoyer l\'email. Réessayez dans quelques minutes.');
+    const limited = error.status === 429 || /rate limit|security purposes/i.test(error.message);
+    showGlobalError('forgot-global-error', limited
+      ? 'Trop de demandes d\'email récemment. Patientez une heure puis réessayez.'
+      : 'Impossible d\'envoyer l\'email (' + error.message + '). Réessayez dans quelques minutes.');
     return;
   }
 
