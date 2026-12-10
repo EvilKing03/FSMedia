@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FSMedia — Toolbox : calculateur de bottleneck, alimentation PSU et estimateur FPS. Tous les outils pour optimiser votre config PC." />
+  <meta name="description" content="FSMedia — Toolbox : calculateur d'alimentation PSU et estimateur FPS. Tous les outils pour optimiser votre config PC." />
   <title>Toolbox — FSMedia</title>
   <link rel="icon" type="image/png" href="../images/favicon1.png" />
   <link rel="stylesheet" href="../css/global.css?v=4" />
@@ -34,7 +34,7 @@
     <div class="page-hero__content">
       <span class="section-tag">Outils gratuits</span>
       <h1 class="section-title">Toolbox</h1>
-      <p>Bottleneck, alimentation, estimateur FPS — tout pour optimiser votre configuration PC en quelques secondes.</p>
+      <p>Alimentation, estimateur FPS — tout pour optimiser votre configuration PC en quelques secondes.</p>
     </div>
   </section>
 
@@ -42,11 +42,7 @@
 
     <!-- ===== TABS ===== -->
     <div class="toolbox-tabs">
-      <button class="toolbox-tab active" data-tool="bottleneck">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/></svg>
-        Bottleneck
-      </button>
-      <button class="toolbox-tab" data-tool="psu">
+      <button class="toolbox-tab active" data-tool="psu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/></svg>
         Calculateur PSU
       </button>
@@ -56,93 +52,8 @@
       </button>
     </div>
 
-    <!-- ===== PANEL: BOTTLENECK ===== -->
-    <div class="toolbox-panel active" id="tool-bottleneck">
-      <div class="btool-header">
-        <span class="section-tag">Analyseur</span>
-        <h2 class="section-title">Calculateur de Bottleneck</h2>
-        <p class="section-desc">Détectez si votre CPU ou GPU bride votre configuration — et de combien.</p>
-      </div>
-
-      <div class="btool-card">
-        <div class="btool-selectors">
-          <div class="btool-selector-col">
-            <div class="btool-selector-label">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/></svg>
-              Processeur (CPU)
-            </div>
-            <select id="cpu-select" class="btool-select"><option value="">— Choisir un CPU —</option></select>
-          </div>
-          <div class="btool-vs-divider"><span>VS</span></div>
-          <div class="btool-selector-col">
-            <div class="btool-selector-label">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h.01"/><path d="M14 10h4v4h-4z"/></svg>
-              Carte graphique (GPU)
-            </div>
-            <select id="gpu-select" class="btool-select"><option value="">— Choisir un GPU —</option></select>
-          </div>
-        </div>
-
-        <div class="btool-settings">
-          <div class="btool-setting-group" id="res-group">
-            <span class="btool-setting-label">Résolution cible</span>
-            <div class="btool-pills" id="res-pills">
-              <button class="pill active" data-value="1080">1080p</button>
-              <button class="pill" data-value="1440">1440p</button>
-              <button class="pill" data-value="2160">4K</button>
-            </div>
-          </div>
-          <div class="btool-setting-group">
-            <span class="btool-setting-label">Usage</span>
-            <div class="btool-pills" id="usage-pills">
-              <button class="pill active" data-value="gaming">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 12h.01M18 12h.01"/></svg>
-                Gaming
-              </button>
-              <button class="pill" data-value="creative">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                Créatif
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="btool-error" id="btool-error" style="display:none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Veuillez sélectionner un CPU et un GPU avant de calculer.
-        </div>
-
-        <button class="btn-primary btool-btn" id="calc-btn">
-          Analyser la configuration
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <div class="btool-results" id="btool-results">
-          <div class="btool-result-top">
-            <span class="btool-result-badge" id="result-badge"></span>
-            <span class="btool-result-pct" id="result-pct"></span>
-          </div>
-          <div class="btool-bars">
-            <div class="btool-bar-row">
-              <span class="btool-bar-name" id="cpu-name-display">CPU</span>
-              <div class="btool-bar-track"><div class="btool-bar-fill btool-bar--cpu" id="cpu-bar"></div></div>
-              <span class="btool-bar-tag" id="cpu-tag"></span>
-            </div>
-            <div class="btool-bar-row">
-              <span class="btool-bar-name" id="gpu-name-display">GPU</span>
-              <div class="btool-bar-track"><div class="btool-bar-fill btool-bar--gpu" id="gpu-bar"></div></div>
-              <span class="btool-bar-tag" id="gpu-tag"></span>
-            </div>
-          </div>
-          <p class="btool-result-text" id="result-text"></p>
-          <div class="btool-result-tip" id="result-tip"></div>
-          <p class="btool-disclaimer">Les résultats sont indicatifs et basés sur des benchmarks moyens. Les performances réelles varient selon les jeux, les paramètres et les drivers.</p>
-        </div>
-      </div>
-    </div>
-
     <!-- ===== PANEL: PSU ===== -->
-    <div class="toolbox-panel" id="tool-psu">
+    <div class="toolbox-panel active" id="tool-psu">
       <div class="btool-header">
         <span class="section-tag">Calculateur</span>
         <h2 class="section-title">Alimentation recommandée</h2>

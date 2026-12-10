@@ -306,127 +306,7 @@ document.querySelectorAll('.toolbox-tab').forEach(tab => {
   });
 });
 
-// ===== TOOL 1: BOTTLENECK =====
-(function () {
-  let selectedRes   = '1080';
-  let selectedUsage = 'gaming';
-
-  buildSelectWithSearch('cpu-select', CPUS, 'Rechercher un processeur…');
-  buildSelectWithSearch('gpu-select', GPUS, 'Rechercher une carte graphique…');
-
-  const cpuSel  = document.getElementById('cpu-select');
-  const gpuSel  = document.getElementById('gpu-select');
-  const errBox  = document.getElementById('btool-error');
-  const results = document.getElementById('btool-results');
-
-  pillGroup('res-pills',   v => { selectedRes   = v; });
-  pillGroup('usage-pills', v => {
-    selectedUsage = v;
-    document.getElementById('res-group').style.display = v === 'gaming' ? '' : 'none';
-  });
-
-  cpuSel.addEventListener('change', () => cpuSel.classList.remove('invalid'));
-  gpuSel.addEventListener('change', () => gpuSel.classList.remove('invalid'));
-
-  document.getElementById('calc-btn').addEventListener('click', () => {
-    const cpu = CPUS.find(c => c.id === cpuSel.value);
-    const gpu = GPUS.find(g => g.id === gpuSel.value);
-    cpuSel.classList.remove('invalid');
-    gpuSel.classList.remove('invalid');
-    errBox.style.display = 'none';
-
-    if (!cpu || !gpu) {
-      if (!cpu) cpuSel.classList.add('invalid');
-      if (!gpu) gpuSel.classList.add('invalid');
-      errBox.style.display = 'flex';
-      return;
-    }
-
-    const cpuScore = selectedUsage === 'gaming' ? cpu.gaming : cpu.productivity;
-    const gpuScore = selectedUsage === 'gaming' ? gpu.gaming[selectedRes] : gpu.productivity;
-    const max      = Math.max(cpuScore, gpuScore);
-    const pct      = Math.round((Math.abs(cpuScore - gpuScore) / max) * 100);
-    const btk      = cpuScore < gpuScore ? 'CPU' : 'GPU';
-
-    const badge   = document.getElementById('result-badge');
-    const pctEl   = document.getElementById('result-pct');
-    const textEl  = document.getElementById('result-text');
-    const tipEl   = document.getElementById('result-tip');
-    const cpuBar  = document.getElementById('cpu-bar');
-    const gpuBar  = document.getElementById('gpu-bar');
-    const cpuName = document.getElementById('cpu-name-display');
-    const gpuName = document.getElementById('gpu-name-display');
-    const cpuTag  = document.getElementById('cpu-tag');
-    const gpuTag  = document.getElementById('gpu-tag');
-
-    cpuName.textContent = cpu.name;
-    gpuName.textContent = gpu.name;
-    cpuBar.style.width  = (cpuScore / max * 100) + '%';
-    gpuBar.style.width  = (gpuScore / max * 100) + '%';
-    cpuTag.textContent  = ''; gpuTag.textContent = '';
-    cpuTag.className    = 'btool-bar-tag'; gpuTag.className = 'btool-bar-tag';
-
-    if (pct > 0) {
-      const el = btk === 'CPU' ? cpuTag : gpuTag;
-      el.textContent = 'Bottleneck';
-      el.classList.add('btool-bar-tag--bottleneck');
-    }
-
-    pctEl.textContent = pct + '%';
-
-    const isG = selectedUsage === 'gaming';
-    let severity, badgeText, text, tip;
-
-    if (pct < 10) {
-      severity = 'balanced'; badgeText = 'Configuration équilibrée';
-      text = `Votre ${cpu.name} et votre ${gpu.name} sont bien assortis — aucun composant ne bride l'autre de façon significative.`;
-      tip  = '';
-    } else if (btk === 'CPU') {
-      if (pct < 20) {
-        severity = 'low'; badgeText = 'Bottleneck CPU léger';
-        text = isG ? `Votre ${cpu.name} limite légèrement votre ${gpu.name}. L'impact sur vos FPS sera minimal dans la plupart des jeux.`
-                   : `Votre ${cpu.name} est légèrement en dessous pour les tâches créatives. L'impact est faible.`;
-        tip  = isG ? 'Niveau acceptable. Augmenter la résolution ou la qualité graphique peut réduire cet écart.' : 'Peu d\'impact au quotidien. Peut se ressentir sur de très longs rendus.';
-      } else if (pct < 35) {
-        severity = 'medium'; badgeText = 'Bottleneck CPU modéré';
-        text = isG ? `Votre ${cpu.name} crée un bottleneck notable. Vous n'exploitez pas pleinement votre ${gpu.name}.`
-                   : `Votre ${cpu.name} ralentit significativement les tâches créatives lourdes.`;
-        tip  = isG ? 'Un upgrade CPU améliorerait vos performances. Jouer en 1440p ou 4K réduit aussi la pression CPU.' : 'Un processeur avec plus de cœurs améliorerait vos temps de rendu.';
-      } else {
-        severity = 'high'; badgeText = 'Bottleneck CPU sévère';
-        text = isG ? `Votre ${cpu.name} bride fortement votre ${gpu.name}. Vous perdez une part importante des performances GPU.`
-                   : `Votre ${cpu.name} est clairement insuffisant pour exploiter votre ${gpu.name} en créatif intensif.`;
-        tip  = isG ? 'Un upgrade CPU est fortement recommandé. Jouer en haute résolution peut temporairement masquer ce bottleneck.' : 'Un changement de CPU s\'impose pour exploiter correctement votre GPU.';
-      }
-    } else {
-      if (pct < 20) {
-        severity = 'low'; badgeText = 'Bottleneck GPU léger';
-        text = isG ? `Votre ${gpu.name} limite légèrement votre ${cpu.name}. L'impact sera minime dans la plupart des jeux.`
-                   : `Votre ${gpu.name} est légèrement en dessous pour les tâches GPU-assistées.`;
-        tip  = isG ? 'Niveau normal et acceptable. Baisser légèrement les paramètres graphiques peut libérer du headroom.' : 'L\'impact est faible au quotidien.';
-      } else if (pct < 35) {
-        severity = 'medium'; badgeText = 'Bottleneck GPU modéré';
-        text = isG ? `Votre ${gpu.name} crée un bottleneck notable. Votre processeur est sous-exploité à cette résolution.`
-                   : `Votre ${gpu.name} ralentit les tâches créatives GPU-intensives.`;
-        tip  = isG ? 'Un upgrade GPU améliorerait vos performances. Augmenter la résolution peut aussi mieux équilibrer la charge.' : 'Un GPU plus puissant avec plus de VRAM améliorerait sensiblement vos temps de rendu.';
-      } else {
-        severity = 'high'; badgeText = 'Bottleneck GPU sévère';
-        text = isG ? `Votre ${gpu.name} bride fortement votre ${cpu.name}. Votre processeur attend constamment votre GPU.`
-                   : `Votre ${gpu.name} est clairement le maillon faible pour un usage créatif GPU-intensif.`;
-        tip  = isG ? 'Un upgrade GPU est fortement recommandé. Réduire la résolution ou les paramètres peut temporairement compenser.' : 'Un GPU plus récent avec plus de VRAM transformerait votre expérience créative.';
-      }
-    }
-
-    badge.textContent = badgeText;
-    badge.className   = `btool-result-badge btool-result-badge--${severity}`;
-    textEl.textContent = text;
-    tipEl.textContent  = tip;
-    results.classList.add('visible');
-    results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-})();
-
-// ===== TOOL 2: PSU CALCULATOR =====
+// ===== TOOL 1: PSU CALCULATOR =====
 (function () {
   buildSelectWithSearch('psu-cpu-select', CPUS, 'Rechercher un processeur…');
   buildSelectWithSearch('psu-gpu-select', GPUS, 'Rechercher une carte graphique…');
@@ -503,7 +383,7 @@ document.querySelectorAll('.toolbox-tab').forEach(tab => {
   });
 })();
 
-// ===== TOOL 3: FPS ESTIMATOR =====
+// ===== TOOL 2: FPS ESTIMATOR =====
 (function () {
   buildSelectWithSearch('fps-cpu-select', CPUS, 'Rechercher un processeur…');
   buildSelectWithSearch('fps-gpu-select', GPUS, 'Rechercher une carte graphique…');
