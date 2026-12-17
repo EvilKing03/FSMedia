@@ -79,7 +79,9 @@ function renderCard(p) {
             <div class="product-card__back-cat">${p.back_cat || p.category_label || p.category || ''}</div>
             <div class="product-card__back-name">${p.back_name || p.name}</div>
           </div>
-          <div class="product-card__specs">${specsHtml}</div>
+          ${specsHtml
+            ? `<div class="product-card__specs">${specsHtml}</div>`
+            : `<p class="product-card__back-hint">${p.hint || ''}</p>`}
           <div class="product-card__back-price">${p.back_price || p.price}</div>
           <div class="product-card__back-actions">
             <a href="contact.html?sujet=${encodeURIComponent(p.contact_subject || p.name)}" class="btn-card-primary">

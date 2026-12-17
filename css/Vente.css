@@ -355,6 +355,20 @@
   font-weight: 500;
 }
 
+/* Accroche affichée au dos quand le produit n'a pas de specs (ex. PC sur mesure) */
+.product-card__back-hint {
+  flex: 1;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
+  line-clamp: 9;
+  overflow: hidden;
+}
+
 .product-card__back-price {
   font-family: var(--font-display);
   font-size: 1.6rem;
