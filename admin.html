@@ -6,8 +6,8 @@
   <title>Admin — FSMedia</title>
   <link rel="icon" type="image/png" href="../images/favicon1.png" />
   <link rel="stylesheet" href="../css/global.css?v=4" />
-  <link rel="stylesheet" href="../css/admin.css" />
-  <link rel="stylesheet" href="../css/layout.css?v=1" />
+  <link rel="stylesheet" href="../css/admin.css?v=2" />
+  <link rel="stylesheet" href="../css/layout.css?v=2" />
 </head>
 <body class="admin-body">
 
@@ -52,7 +52,100 @@
         Chargement des produits…
       </div>
     </div>
+
+    <!-- ===== MONTAGES VIDÉO ===== -->
+    <div class="admin-toolbar admin-toolbar--section">
+      <div>
+        <h1 class="admin-page-title">Montages vidéo</h1>
+        <p class="admin-page-sub" id="builds-count"></p>
+      </div>
+      <button class="admin-btn admin-btn--primary" id="add-build-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Ajouter un montage
+      </button>
+    </div>
+
+    <div class="admin-grid" id="builds-grid">
+      <div class="admin-loading">
+        <div class="admin-spinner"></div>
+        Chargement des montages…
+      </div>
+    </div>
   </main>
+
+  <!-- ===== MODAL MONTAGE ===== -->
+  <div class="admin-overlay" id="build-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h2 id="build-modal-title">Ajouter un montage</h2>
+        <button class="admin-modal__close" id="build-modal-close" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="admin-modal__body">
+        <form id="build-form" novalidate>
+          <div class="admin-form-section">
+            <h3 class="admin-form-section__title">Vidéo <span class="admin-form-section__sub">MP4, WebM ou MOV — 50 Mo max</span></h3>
+            <div class="admin-video-slot">
+              <div class="admin-video-preview" id="build-video-preview">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".4"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span>Aucune vidéo</span>
+              </div>
+              <div class="admin-video-actions">
+                <label for="b-video" class="admin-btn admin-btn--ghost admin-btn--sm">Choisir une vidéo</label>
+                <input type="file" id="b-video" accept="video/mp4,video/webm,video/quicktime" style="display:none" />
+                <span class="admin-video-status" id="build-video-status"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-form-section">
+            <h3 class="admin-form-section__title">Informations</h3>
+            <div class="admin-field admin-field--full">
+              <label>Titre *</label>
+              <input type="text" id="b-title" placeholder="Montage RTX 4070 — boîtier blanc" maxlength="80" required />
+            </div>
+            <div class="admin-field admin-field--full">
+              <label>Description</label>
+              <textarea id="b-description" rows="3" maxlength="300" placeholder="Config gaming 1440p, câblage soigné, refroidissement AIO 240 mm."></textarea>
+            </div>
+            <div class="admin-field-row">
+              <div class="admin-field">
+                <label>Ordre d'affichage</label>
+                <input type="number" id="b-sort-order" value="0" min="0" />
+              </div>
+              <div class="admin-field"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-modal__footer">
+        <span class="admin-save-error" id="build-save-error"></span>
+        <button type="button" class="admin-btn admin-btn--ghost" id="build-modal-cancel">Annuler</button>
+        <button type="button" class="admin-btn admin-btn--primary" id="build-modal-save">
+          <span id="build-save-label">Sauvegarder</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMATION SUPPRESSION MONTAGE ===== -->
+  <div class="admin-overlay" id="build-confirm-overlay">
+    <div class="admin-modal admin-modal--sm">
+      <div class="admin-modal__header">
+        <h2>Supprimer ce montage ?</h2>
+      </div>
+      <div class="admin-modal__body">
+        <p class="admin-confirm-text">Cette action est <strong>irréversible</strong>. Le montage et sa vidéo seront définitivement supprimés.</p>
+      </div>
+      <div class="admin-modal__footer">
+        <button type="button" class="admin-btn admin-btn--ghost" id="build-confirm-cancel">Annuler</button>
+        <button type="button" class="admin-btn admin-btn--danger" id="build-confirm-delete">Supprimer définitivement</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== MODAL PRODUIT ===== -->
   <div class="admin-overlay" id="product-overlay">
@@ -279,7 +372,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../script/supabase-client.js"></script>
-  <script src="../script/global.js?v=5"></script>
+  <script src="../script/global.js?v=6"></script>
   <script src="../script/admin.js?v=3"></script>
+  <script src="../script/admin-builds.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+/* ===== ENTREPRISES ===== */
+
+.pro-offer,
+.pro-steps,
+.pro-cta {
+  padding: 100px 6%;
+}
+
+.pro-offer { background: var(--bg); }
+.pro-steps { background: var(--bg-soft); }
+.pro-cta   { background: var(--bg); text-align: center; }
+
+.pro-offer__header,
+.pro-steps__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+}
+
+.pro-offer__lead {
+  margin: 1.2rem auto 0;
+  max-width: 600px;
+  color: var(--mid-gray);
+  line-height: 1.75;
+}
+
+/* ── Cartes offre ── */
+.pro-offer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.2rem 2rem;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.pro-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 200, 232, 0.3);
+  box-shadow: var(--shadow-cyan);
+}
+
+.pro-card__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  background: var(--cyan-glow);
+  border: 1px solid rgba(0, 200, 232, 0.25);
+  margin-bottom: 1.4rem;
+}
+
+.pro-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.pro-card__desc {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ── Étapes ── */
+.pro-steps__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  counter-reset: none;
+}
+
+.pro-step {
+  position: relative;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.pro-step::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--cyan);
+}
+
+.pro-step__num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+  margin-bottom: 1rem;
+}
+
+.pro-step h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.pro-step p {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ── CTA ── */
+.pro-cta .section-title { margin: 0.6rem auto 1rem; }
+
+.pro-cta > p {
+  color: var(--mid-gray);
+  max-width: 480px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.75;
+}
+
+.pro-cta__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .pro-offer__grid,
+  .pro-steps__list { grid-template-columns: 1fr; max-width: 560px; }
+  .pro-offer, .pro-steps, .pro-cta { padding: 70px 6%; }
+}

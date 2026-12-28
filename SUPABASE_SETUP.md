@@ -258,3 +258,52 @@ create policy "Admin all finance_stock"
 1. Dans l'ancienne version de Finance, clique sur **Exporter (JSON)** pour sauvegarder tes transactions/stock actuels (stockés dans le navigateur).
 2. Une fois les tables ci-dessus créées et le nouveau code en ligne, va dans Finance → **Importer**, sélectionne ce même fichier JSON.
 3. Tout est renvoyé vers Supabase avec les mêmes identifiants — les données seront alors visibles et synchronisées sur tous tes appareils.
+
+---
+
+## 9. Montages vidéo (table `builds` + bucket `build-videos`)
+
+À exécuter une seule fois dans **Supabase → SQL Editor → New query** :
+
+```sql
+-- Table des montages
+create table if not exists public.builds (
+  id          uuid primary key default gen_random_uuid(),
+  title       text not null,
+  description text,
+  video_url   text not null,
+  video_path  text,
+  sort_order  integer default 0,
+  created_at  timestamptz default now()
+);
+
+alter table public.builds enable row level security;
+
+create policy "Public read builds"
+  on public.builds for select using (true);
+create policy "Admin insert builds"
+  on public.builds for insert with check (public.is_admin());
+create policy "Admin update builds"
+  on public.builds for update using (public.is_admin());
+create policy "Admin delete builds"
+  on public.builds for delete using (public.is_admin());
+
+-- Espace de stockage des vidéos (public en lecture, 50 Mo max par vidéo)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('build-videos', 'build-videos', true, 52428800,
+        array['video/mp4', 'video/webm', 'video/quicktime'])
+on conflict (id) do update
+  set public = true,
+      file_size_limit = 52428800,
+      allowed_mime_types = array['video/mp4', 'video/webm', 'video/quicktime'];
+
+create policy "Public read build videos"
+  on storage.objects for select
+  using (bucket_id = 'build-videos');
+create policy "Admin upload build videos"
+  on storage.objects for insert
+  with check (bucket_id = 'build-videos' and public.is_admin());
+create policy "Admin delete build videos"
+  on storage.objects for delete
+  using (bucket_id = 'build-videos' and public.is_admin());
+```

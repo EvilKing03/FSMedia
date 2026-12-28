@@ -8,7 +8,19 @@
    ##################################################################### */
 
 /* ---------- Navigation : liens centrés, petites capitales ---------- */
-.navbar__links { flex: 1; justify-content: center; gap: 2.4rem !important; }
+.navbar__links { flex: 1; justify-content: center; gap: clamp(0.9rem, 1.5vw, 2.2rem) !important; margin: 0 1.2rem; }
+.navbar__cta, .navbar__auth { white-space: nowrap; }
+@media (max-width: 1500px) { .navbar__links a { font-size: 0.78rem !important; letter-spacing: 0.04em !important; } }
+@media (max-width: 1380px) and (min-width: 981px) {
+  .navbar { padding: 0 3% !important; gap: 12px !important; }
+  .navbar__links { margin: 0 0.4rem; }
+  .navbar__auth { font-size: 0 !important; gap: 0 !important; padding: 9px !important; }
+}
+@media (max-width: 1180px) and (min-width: 981px) {
+  .navbar__links { gap: 0.8rem !important; }
+  .navbar__links a { font-size: 0.68rem !important; letter-spacing: 0.01em !important; }
+  .navbar__cta { padding-left: 12px !important; padding-right: 12px !important; font-size: 0.72rem !important; }
+}
 
 /* ---------- Titres de section ---------- */
 .section-title { font-size: clamp(2.1rem, 4.2vw, 3.3rem) !important; }
@@ -379,3 +391,51 @@
 }
 .section-title + .section-desc,
 .section-title + p { margin-top: 1.1rem !important; }
+
+/* ---------- Accueil : aperçu des montages ---------- */
+.home-builds { padding: 130px 6%; background: var(--off-white); }
+.home-builds[hidden] { display: none; }
+.home-builds__header { text-align: center; max-width: 720px; margin: 0 auto 4rem; }
+.home-builds__header .section-title::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,200,232,0.5), transparent);
+  margin-top: 1rem;
+}
+.home-builds .section-desc { margin: 1.2rem auto 0; }
+.home-builds__more { text-align: center; margin-top: 3rem; }
+
+/* ---------- Accueil : bandeau entreprises ---------- */
+.home-pro { padding: 110px 6%; background: var(--bg); }
+.home-pro__inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3.2rem 3.5rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-md);
+  background: linear-gradient(110deg, var(--cyan-glow), transparent 60%), var(--bg-card);
+}
+.home-pro__text { max-width: 620px; }
+.home-pro__text .section-title { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; margin: 0.4rem 0 0.8rem; }
+.home-pro__text p { color: var(--mid-gray); line-height: 1.75; }
+.home-pro .btn-primary { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .home-builds { padding: 80px 5%; }
+  .home-pro { padding: 70px 5%; }
+  .home-pro__inner { flex-direction: column; align-items: flex-start; padding: 2.4rem 1.8rem; gap: 1.8rem; }
+}
+
+/* Menu burger un peu plus tôt (7 liens dans la barre) */
+@media (max-width: 980px) {
+  .navbar__links, .navbar__cta, .navbar__auth, .navbar__user { display: none !important; }
+  .navbar__burger { display: flex; }
+  .navbar__theme { margin-left: auto !important; }
+}

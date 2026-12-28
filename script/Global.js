@@ -140,6 +140,8 @@ if (burger) {
     { href: 'vente.html',      label: 'Boutique' },
     { href: 'reparation.html', label: 'Réparation' },
     { href: 'conseil.html',    label: 'Conseil' },
+    { href: 'montages.html',   label: 'Montages' },
+    { href: 'entreprises.html', label: 'Entreprises' },
     { href: 'bottleneck.html', label: 'Bottleneck' },
     { href: 'admin.html',      label: 'Admin', admin: true },
   ];

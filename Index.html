@@ -8,7 +8,8 @@
   <link rel="icon" type="image/png" href="../images/favicon1.png" />
   <link rel="stylesheet" href="../css/global.css?v=4" />
   <link rel="stylesheet" href="../css/index.css?v=5" />
-  <link rel="stylesheet" href="../css/layout.css?v=1" />
+  <link rel="stylesheet" href="../css/montages.css?v=1" />
+  <link rel="stylesheet" href="../css/layout.css?v=2" />
 </head>
 <body>
 
@@ -23,6 +24,8 @@
       <li><a href="vente.html">Boutique</a></li>
       <li><a href="reparation.html">Réparation</a></li>
       <li><a href="conseil.html">Conseil</a></li>
+      <li><a href="montages.html">Montages</a></li>
+      <li><a href="entreprises.html">Entreprises</a></li>
       <li><a href="fstoolbox.html">Toolbox</a></li>
     </ul>
     <a href="auth.html" class="navbar__auth"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Connexion</a>
@@ -221,6 +224,37 @@
     </div>
   </section>
 
+  <!-- ===== APERÇU MONTAGES (masqué tant qu'il n'y a pas de vidéo) ===== -->
+  <section class="home-builds" hidden>
+    <div class="home-builds__header">
+      <span class="section-tag">Nos montages</span>
+      <h2 class="section-title">Dans l'atelier</h2>
+      <p class="section-desc">Quelques PC montés récemment, en vidéo.</p>
+    </div>
+    <div class="builds__grid" data-builds data-limit="3" data-hide-empty=".home-builds"></div>
+    <div class="home-builds__more">
+      <a href="montages.html" class="btn-outline btn-outline-dark">
+        Voir tous les montages
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ENTREPRISES ===== -->
+  <section class="home-pro">
+    <div class="home-pro__inner">
+      <div class="home-pro__text">
+        <span class="section-tag">Entreprises</span>
+        <h2 class="section-title">Vous équipez un bureau ?</h2>
+        <p>On fournit et on monte les PC de vos bureaux, avec la même configuration sur chaque poste.</p>
+      </div>
+      <a href="entreprises.html" class="btn-primary">
+        Découvrir l'offre
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- ===== AVIS CLIENTS ===== -->
   <section class="reviews" id="avis">
     <div class="reviews__header">
@@ -308,11 +342,13 @@
           <li><a href="vente.html">Boutique</a></li>
           <li><a href="reparation.html">Réparation</a></li>
           <li><a href="conseil.html">Conseil</a></li>
+          <li><a href="entreprises.html">Entreprises</a></li>
         </ul>
       </div>
       <div class="footer__col">
         <h4>Infos</h4>
         <ul>
+          <li><a href="montages.html">Nos montages</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="index.html#avis">Avis clients</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -335,8 +371,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../script/supabase-client.js"></script>
-  <script src="../script/global.js?v=5"></script>
+  <script src="../script/global.js?v=6"></script>
   <script src="../script/Index.js"></script>
   <script src="../script/avis.js?v=2"></script>
+  <script src="../script/montages.js?v=1"></script>
 </body>
 </html>
