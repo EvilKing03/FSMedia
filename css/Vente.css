@@ -336,13 +336,6 @@
   font-size: 0.86rem;
 }
 
-.product-card__spec-icon {
-  font-size: 0.95rem;
-  flex-shrink: 0;
-  width: 20px;
-  text-align: center;
-}
-
 .product-card__spec-label {
   color: var(--mid-gray);
   flex-shrink: 0;

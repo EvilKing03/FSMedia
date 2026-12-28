@@ -416,12 +416,6 @@
 .admin-field-row > .admin-field { margin-bottom: 0; }
 
 /* ===== IMAGE UPLOAD ===== */
-.admin-image-upload {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
 .admin-image-preview {
   width: 120px;
   height: 90px;
@@ -443,13 +437,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.admin-image-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
 }
 
 .admin-upload-note {
@@ -690,9 +677,7 @@
   /* Form */
   .admin-modal__body { padding: 18px 16px; }
   .admin-field-row { grid-template-columns: 1fr; }
-  .admin-image-upload { flex-direction: column; }
   .admin-image-preview { width: 100%; height: 150px; }
-  .admin-image-controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
 
   /* Spec rows */
   .admin-spec-row { grid-template-columns: 1fr 1.2fr 36px; gap: 6px; }
